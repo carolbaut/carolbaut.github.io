@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caroline Bautista</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-deep:    #e8789a;
+      --pink-mid:     #f4a7bc;
+      --pink-light:   #fce4ec;
+      --pink-pale:    #fff0f5;
+      --blue-mid:     #90c4e4;
+      --blue-light:   #d6eef8;
+      --blue-pale:    #eaf6fd;
+      --lavender:     #d9b8e8;
+      --lav-light:    #f3ecfa;
+      --white:        #ffffff;
+      --text-dark:    #3d2c35;
+      --text-mid:     #7a5060;
+      --text-light:   #b08898;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--pink-pale);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── Floating hearts background ── */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hearts-bg span {
+      position: absolute;
+      display: block;
+      font-size: 1.4rem;
+      opacity: 0.13;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0.13; }
+      100% { transform: translateY(-10vh)  rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,240,245,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--pink-mid);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.85rem 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--pink-deep);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--blue-mid); }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      background: linear-gradient(160deg, var(--pink-light) 0%, var(--blue-light) 50%, var(--lav-light) 100%);
+      border-bottom: 3px solid var(--pink-mid);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      border: 2px solid var(--pink-mid);
+      border-radius: 999px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+    .hero h1 span { color: var(--pink-deep); }
+    .hero-sub {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+    .hero-hearts {
+      font-size: 1.6rem;
+      margin: 1rem 0;
+      letter-spacing: 0.3rem;
+    }
+    .hero-summary {
+      max-width: 680px;
+      margin: 1.2rem auto 0;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-mid);
+    }
+    .hero-contact {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(232,120,154,0.3); }
+    .btn-pink  { background: var(--pink-deep); color: #fff; }
+    .btn-blue  { background: var(--blue-mid);  color: #fff; }
+
+    /* ── Section wrapper ── */
+    main { position: relative; z-index: 1; }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--pink-mid), transparent);
+      margin-left: 0.8rem;
+    }
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Skills row ── */
+    #skills { background: var(--blue-pale); border-radius: 2rem; }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .skill-chip {
+      background: var(--white);
+      border: 2px solid var(--blue-mid);
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+    }
+
+    /* ── Cards ── */
+    .card-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .card {
+      background: var(--white);
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      border-left: 5px solid var(--pink-mid);
+      box-shadow: 0 4px 20px rgba(232,120,154,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(232,120,154,0.15);
+    }
+    .card.blue  { border-left-color: var(--blue-mid); }
+    .card.lav   { border-left-color: var(--lavender); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .card-org {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .card-role {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--pink-deep);
+      margin-top: 0.15rem;
+    }
+    .card.blue .card-role { color: var(--blue-mid); }
+    .card.lav  .card-role { color: var(--lavender); }
+
+    .card-date {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 700;
+      background: var(--pink-light);
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+      white-space: nowrap;
+    }
+    .card.blue .card-date { background: var(--blue-light); }
+    .card.lav  .card-date { background: var(--lav-light); }
+
+    .card-body {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    /* ── Education cards ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .edu-card {
+      background: var(--white);
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.5rem;
+      text-align: center;
+      border-top: 5px solid var(--lavender);
+      box-shadow: 0 4px 20px rgba(217,184,232,0.12);
+      transition: transform 0.2s;
+    }
+    .edu-card:hover { transform: translateY(-3px); }
+    .edu-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .edu-detail {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      margin-top: 0.35rem;
+      line-height: 1.5;
+    }
+
+    /* ── Honors & Certs ── */
+    .pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--white);
+      border: 2px solid var(--pink-mid);
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .pill.lav { border-color: var(--lavender); }
+
+    /* ── Divider ── */
+    .heart-divider {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--pink-mid);
+      letter-spacing: 0.5rem;
+      padding: 0.5rem 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: linear-gradient(to right, var(--pink-light), var(--blue-light));
+      border-top: 2px solid var(--pink-mid);
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    footer a { color: var(--pink-deep); text-decoration: none; }
+    footer .heart { color: var(--pink-deep); }
+
+    @media (max-width: 600px) {
+      nav { gap: 1rem; }
+      .card { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts-bg" aria-hidden="true" id="heartsBg"></div>
+
+<!-- Nav -->
+<nav>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#honors">Honors</a>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-badge">&#10024; Portfolio</div>
+  <h1>Caroline <span>Bautista</span></h1>
+  <p class="hero-sub">Student at Weston High School &nbsp;&#183;&nbsp; Weston, CT</p>
+  <div class="hero-hearts">&#9825; &#9825; &#9825;</div>
+  <p class="hero-summary">
+    Creative, motivated and academically driven high school junior with strong interests in math, science, theatre, and fashion. Experienced in leadership, business management, and social media. Passionate about community involvement, student leadership, entrepreneurship, and creative problem-solving.
+  </p>
+  <div class="hero-contact">
+    <a class="btn btn-pink" href="mailto:cabautis@icloud.com">&#9993;&nbsp; cabautis@icloud.com</a>
+    <a class="btn btn-blue" href="https://www.linkedin.com/in/carolinebautista-6415a9395" target="_blank" rel="noopener">&#128101;&nbsp; LinkedIn</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2 class="section-title">&#128149; Experience</h2>
+    <p class="section-sub">LEADERSHIP &middot; ENTREPRENEURSHIP &middot; COMMUNITY</p>
+
+    <div class="card-list">
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-org">Mon Atelier</div>
+            <div class="card-role">Founder</div>
+          </div>
+          <span class="card-date">Dec 2025 &ndash; Present</span>
+        </div>
+        <p class="card-body">Founded a local sewing and hemming business, providing quality alterations while teaching children sewing skills and fostering creativity and a love for fashion. Gained hands-on experience in both craftsmanship and entrepreneurship while serving the community.</p>
+      </div>
+
+      <div class="card blue">
+        <div class="card-header">
+          <div>
+            <div class="card-org">WHS Company Board</div>
+            <div class="card-role">Business Chair</div>
+          </div>
+          <span class="card-date">Aug 2025 &ndash; Present</span>
+        </div>
+        <p class="card-body">Oversees fundraising, ticket sales, and financial operations for productions, coordinating logistics and collaborating with parent and school partners. Organizes and executes fundraising events, manages apparel and fee collections, and promotes productions through targeted social media campaigns.</p>
+      </div>
+
+      <div class="card lav">
+        <div class="card-header">
+          <div>
+            <div class="card-org">WHS Link Crew</div>
+            <div class="card-role">Link Crew Leader</div>
+          </div>
+          <span class="card-date">Aug 2025 &ndash; Present</span>
+        </div>
+        <p class="card-body">Guides and mentors incoming freshmen through transition programs to support a positive school community environment.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-org">WHS School Climate Committee</div>
+            <div class="card-role">Student Representative</div>
+          </div>
+          <span class="card-date">Aug 2025 &ndash; Present</span>
+        </div>
+        <p class="card-body">Collaborating with peers and staff to assess the overall student environment and identify ways to better support student mental health. Contributing to discussions and initiatives focused on creating a more inclusive, supportive, and positive school community.</p>
+      </div>
+
+      <div class="card blue">
+        <div class="card-header">
+          <div>
+            <div class="card-org">WHS St. Baldrick's Organization</div>
+            <div class="card-role">Social Media Manager</div>
+          </div>
+          <span class="card-date">Aug 2024 &ndash; Present</span>
+        </div>
+        <p class="card-body">Creates and manages digital content to raise awareness for childhood cancer research. Increases engagement and promotes fundraising initiatives through strategic communication.</p>
+      </div>
+
+      <div class="card lav">
+        <div class="card-header">
+          <div>
+            <div class="card-org">Weston Lacrosse Club Inc.</div>
+            <div class="card-role">Social Media Manager</div>
+          </div>
+          <span class="card-date">Aug 2024 &ndash; Mar 2026</span>
+        </div>
+        <p class="card-body">Developed social media content for the club, enhancing community visibility and supporting promotional outreach.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-org">Challenge Success</div>
+            <div class="card-role">Student Representative</div>
+          </div>
+          <span class="card-date">Aug 2024 &ndash; Jun 2025</span>
+        </div>
+        <p class="card-body">Hand-selected by the school principal to serve on the Challenge Success Committee, working to promote student mental health and well-being. Led a school-wide initiative to improve understanding between students and staff, fostering stronger communication and a more supportive school environment.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="heart-divider">&#10084; &#10084; &#10084;</div>
+
+  <!-- Education -->
+  <section id="education">
+    <h2 class="section-title">&#127891; Education</h2>
+    <p class="section-sub">ACADEMICS &middot; ENRICHMENT &middot; EXPLORATION</p>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon">&#127968;</div>
+        <div class="edu-school">Weston Public Schools</div>
+        <div class="edu-detail">Weston, CT<br/>2015 &ndash; 2027</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">&#127807;</div>
+        <div class="edu-school">Brown University</div>
+        <div class="edu-detail">Summer at Brown<br/>Genetics<br/>June &ndash; July 2025</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">&#128218;</div>
+        <div class="edu-school">Yale University</div>
+        <div class="edu-detail">Splash Program<br/>Science &middot; CS &middot; Entrepreneurship<br/>Marketing &middot; Psychology<br/>November 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="heart-divider">&#10084; &#10084; &#10084;</div>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">&#127775; Skills &amp; Interests</h2>
+    <p class="section-sub">TOP SKILLS &middot; ATHLETICS &middot; CERTIFICATIONS</p>
+
+    <p style="font-weight:700; color:var(--text-mid); margin-bottom:0.7rem; font-size:0.85rem; letter-spacing:0.05em;">TOP SKILLS</p>
+    <div class="skills-grid" style="margin-bottom:1.6rem;">
+      <span class="skill-chip">Marketing</span>
+      <span class="skill-chip">Entrepreneurship</span>
+      <span class="skill-chip">Mathematics</span>
+      <span class="skill-chip">Social Media</span>
+      <span class="skill-chip">Business Management</span>
+      <span class="skill-chip">Leadership</span>
+      <span class="skill-chip">Creative Problem-Solving</span>
+      <span class="skill-chip">Genetics &amp; STEM</span>
+    </div>
+
+    <p style="font-weight:700; color:var(--text-mid); margin-bottom:0.7rem; font-size:0.85rem; letter-spacing:0.05em;">ATHLETICS</p>
+    <div class="skills-grid" style="margin-bottom:1.6rem;">
+      <span class="skill-chip">Golf</span>
+      <span class="skill-chip">Tennis</span>
+      <span class="skill-chip">Track</span>
+      <span class="skill-chip">Lacrosse (5 yrs)</span>
+      <span class="skill-chip">Volleyball (3 yrs)</span>
+    </div>
+
+    <p style="font-weight:700; color:var(--text-mid); margin-bottom:0.7rem; font-size:0.85rem; letter-spacing:0.05em;">CERTIFICATIONS</p>
+    <div class="skills-grid">
+      <span class="skill-chip">Stop the Bleed</span>
+      <span class="skill-chip">Heartsaver CPR &amp; AED</span>
+    </div>
+  </section>
+
+  <div class="heart-divider">&#10084; &#10084; &#10084;</div>
+
+  <!-- Honors -->
+  <section id="honors">
+    <h2 class="section-title">&#127941; Honors &amp; Awards</h2>
+    <p class="section-sub">RECOGNITION &middot; ACHIEVEMENT</p>
+
+    <div class="pills-grid">
+      <span class="pill">&#127775; National Honor Society</span>
+      <span class="pill lav">&#127775; Tri-M National Honor Society</span>
+      <span class="pill">&#127775; French National Honor Society</span>
+      <span class="pill lav">&#127775; Silver Award</span>
+      <span class="pill">&#127775; Bronze Award</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made with <span class="heart">&#10084;</span> for Caroline Bautista &nbsp;&middot;&nbsp;
+  <a href="mailto:cabautis@icloud.com">cabautis@icloud.com</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/carolinebautista-6415a9395" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+<script>
+  // Generate floating hearts
+  const bg = document.getElementById('heartsBg');
+  const symbols = ['♡', '♥', '✿', '✦', '❀', '♡', '♥'];
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (12 + Math.random() * 20) + 's';
+    s.style.animationDelay = (Math.random() * 20) + 's';
+    s.style.fontSize = (0.8 + Math.random() * 1.6) + 'rem';
+    bg.appendChild(s);
+  }
+</script>
+</body>
+</html>
